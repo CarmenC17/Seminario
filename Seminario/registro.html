@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Equilife — Registro</title>
+  <meta name="description" content="Crea tu cuenta de Equilife." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="main.css">
+  <link rel="stylesheet" href="main/registro.css">
+</head>
+<body class="bg-fondo">
+
+  <div class="wrap">
+    <div class="card">
+      <div class="topline">
+        <a class="logo" href="index.html">Equilife</a>
+        <div class="auth">¿Ya tienes cuenta? <a href="login.html">Inicia sesión</a></div>
+      </div>
+
+
+      <div class="grid">
+        <!-- Lado ilustración -->
+        <aside class="left">
+          <div class="panel">
+            <img class="panel-img"
+             src="https://psicolaria.com/wp-content/uploads/2022/10/shutterstock_2139854935-1024x731.jpg"
+             alt="Ilustración de bienestar y calma" />
+               <div class="panel-overlay"></div>
+          <div class="badge badge-rotating" id="badge-rot" aria-live="polite">
+            <span class="badge-emoji" aria-hidden="true">🌿</span>
+            <strong class="badge-title">Tu bienestar, paso a paso</strong>
+            <small class="badge-sub">con calma y claridad ✨</small>
+          </div>
+
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+          </div>
+        </aside>
+
+        <!-- Lado formulario -->
+        <main class="right">
+          <h1>Crea tu cuenta</h1>
+
+          <form id="signup">
+            <div class="row">
+              <label class="field">
+                <span>Nombre</span>
+                <input type="text" id="nombre" placeholder="Tu nombre" required>
+              </label>
+
+              <label class="field">
+                <span>Apellidos</span>
+                <input type="text" id="apellidos" placeholder="Tus apellidos" required>
+              </label>
+            </div>
+
+            <div class="row">
+              <label class="field">
+                <span>Correo</span>
+                <input type="email" id="correo" placeholder="tu@email.com" required>
+              </label>
+
+              <label class="field">
+                <span>Fecha de nacimiento</span>
+                <input type="date" id="nacimiento" required>
+                <small class="hint">Debes tener al menos 13 años.</small>
+              </label>
+            </div>
+
+            <div class="row">
+              <label class="field pass">
+                <span>Contraseña</span>
+                <input type="password" id="pass" required>
+                <button class="toggle" type="button" data-for="pass" aria-label="Mostrar contraseña">👁</button>
+              </label>
+
+              <label class="field pass">
+                <span>Confirmar contraseña</span>
+                <input type="password" id="pass2" required>
+                <button class="toggle" type="button" data-for="pass2" aria-label="Mostrar contraseña">👁</button>
+              </label>
+            </div>
+
+            <label class="terms">
+              <input type="checkbox" id="terms">
+              <span>Al crear tu cuenta aceptas los
+                <a href="footer/terminos.html?from=registro.html">Términos y Condiciones</a>.
+              </span>
+            </label>
+
+            <button class="btn btn--block" type="submit">Crear cuenta</button>
+          </form>
+
+          <div class="oauth">
+            <a href="#" class="oauth-btn google" id="btn-google" aria-label="Continuar con Google">
+              <!-- G icon -->
+              <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.6 32.6 29.3 36 24 36 17.4 36 12 30.6 12 24S17.4 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.2 6.1 29.4 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20c10 0 19-7.3 19-20 0-1.2-.1-2.1-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.4 16.3 18.8 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.2 6.1 29.4 4 24 4c-7.7 0-14.3 4.3-17.7 10.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 10.1-2 13.6-5.4L31.6 33c-2.1 1.6-4.8 2.6-7.6 2.6-5.3 0-9.8-3.4-11.4-8.1l-6.6 5.1C9.6 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-1.3 3.8-5.1 6.5-9.3 6.5-5.3 0-9.8-3.4-11.4-8.1l-6.6 5.1C9.6 39.6 16.2 44 24 44c10 0 19-7.3 19-20 0-1.2-.1-2.1-.4-3.5z"/></svg>
+              Continuar con Google
+            </a>
+
+            <a href="#" class="oauth-btn ig" id="btn-instagram" aria-label="Continuar con Instagram">
+              <!-- IG icon -->
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm5 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm6-1a1 1 0 1 0 0 2 1 1 0 0 0 0-2Z"/></svg>
+              Continuar con Instagram
+            </a>
+          </div>
+
+          <p class="demo-note">Modo demo (sin backend). Guardamos la sesión en tu navegador y regresamos a la página principal.</p>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  // Marcar términos al volver desde terminos.html
+  (function(){
+    const accepted = localStorage.getItem('equilife_terms_accepted');
+    if (accepted === '1') {
+      const chk = document.getElementById('terms');
+      if (chk) chk.checked = true;
+      localStorage.removeItem('equilife_terms_accepted');
+    }
+  })();
+
+  // Mostrar/ocultar contraseña
+  document.querySelectorAll('.toggle').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const id = btn.getAttribute('data-for');
+      const input = document.getElementById(id);
+      if(!input) return;
+      input.type = input.type === 'password' ? 'text' : 'password';
+    });
+  });
+
+  // Envío demo
+  document.getElementById('signup').addEventListener('submit', e=>{
+    e.preventDefault();
+    const pass  = document.getElementById('pass').value.trim();
+    const pass2 = document.getElementById('pass2').value.trim();
+    const okTerms = document.getElementById('terms').checked;
+
+    if (pass.length < 6) { alert('La contraseña debe tener al menos 6 caracteres.'); return; }
+    if (pass !== pass2) { alert('Las contraseñas no coinciden.'); return; }
+    if (!okTerms)      { alert('Debes aceptar los Términos y Condiciones.'); return; }
+
+    // Demo: persistimos algo mínimo y redirigimos
+    localStorage.setItem('equilife_demo_user', JSON.stringify({
+      nombre: document.getElementById('nombre').value.trim(),
+      correo: document.getElementById('correo').value.trim()
+    }));
+    location.href = 'index.html';
+  });
+
+  // OAuth demo (Google / Instagram)
+  document.getElementById('btn-google').addEventListener('click', e=>{
+    e.preventDefault();
+    localStorage.setItem('equilife_demo_oauth','google');
+    location.href = 'index.html';
+  });
+  document.getElementById('btn-instagram').addEventListener('click', e=>{
+    e.preventDefault();
+    localStorage.setItem('equilife_demo_oauth','instagram');
+    location.href = 'index.html';
+  });
+  </script>
+  <script>
+/* Rotación de frases del badge */
+(function(){
+  const node = document.getElementById('badge-rot');
+  if(!node) return;
+
+  const elEmoji = node.querySelector('.badge-emoji');
+  const elTitle = node.querySelector('.badge-title');
+  const elSub   = node.querySelector('.badge-sub');
+
+  const FRASES = [
+    { e:'🌿', t:'Tu bienestar, paso a paso',  s:'con calma y claridad ✨' },
+    { e:'🌸', t:'Respira, crece y brilla',    s:'a tu propio ritmo ✨' },
+    { e:'💫', t:'Cuidemos tu mente',          s:'cada día, con cariño' },
+    { e:'☀️', t:'Hoy es un buen comienzo',    s:'pequeños hábitos, gran cambio' },
+    { e:'🌙', t:'Pausa y sigue',              s:'tu equilibrio importa' }
+  ];
+
+  let i = 0;
+  function swap(){
+    // salida
+    elTitle.classList.add('badge-out');
+    elSub.classList.add('badge-out');
+
+    setTimeout(()=>{
+      // cambiar textos
+      i = (i + 1) % FRASES.length;
+      const f = FRASES[i];
+      elEmoji.textContent = f.e;
+      elTitle.textContent = f.t;
+      elSub.textContent   = f.s;
+
+      // entrada
+      elTitle.classList.remove('badge-out'); elTitle.classList.add('badge-in');
+      elSub.classList.remove('badge-out');   elSub.classList.add('badge-in');
+
+      // limpiar clases de entrada para próximas transiciones
+      setTimeout(()=>{
+        elTitle.classList.remove('badge-in');
+        elSub.classList.remove('badge-in');
+      }, 480);
+    }, 220);
+  }
+
+  setInterval(swap, 5000); // cada 5 segundos
+})();
+</script>
+
+</body>
+</html>

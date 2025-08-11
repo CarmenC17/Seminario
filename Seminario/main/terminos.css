@@ -1,0 +1,130 @@
+/* =========================================================
+   Equilife · Términos y Condiciones (solo esta página)
+   ========================================================= */
+
+/* ——— Fallbacks por si main.css no cargó ——— */
+:root{
+  --primario:#FD5C87; --secundario:#01C7E8;
+  --rosa-claro:#FDC7CC; --azul-100:#BCC5F5;
+  --texto:#2e2e2e; --muted:#6b7280; --white:#fff;
+  --radius:16px; --shadow:0 10px 30px rgba(0,0,0,.08);
+}
+html,body{background:#f7f5fa;color:var(--texto);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+
+/* ============ Hero ============ */
+.terms-hero{
+  background: linear-gradient(135deg, var(--rosa-claro), var(--azul-100));
+  color:#0f172a; border-bottom:1px solid #e9e9ee;
+  padding: 2rem 0 1.2rem;
+}
+.terms-hero .crumbs{ margin:0 0 .25rem; opacity:.85; font-size:.92rem; }
+.terms-hero .crumbs a{ color:#0f172a; text-decoration:none }
+.terms-hero .crumbs a:hover{ text-decoration:underline }
+.terms-hero h1{ margin:0; font-size:clamp(1.9rem,3.5vw,2.6rem); font-weight:800 }
+.terms-hero .updated{ margin:.25rem 0 0; color:#223; opacity:.7; font-size:.95rem }
+
+/* ============ Layout ============ */
+.terms-wrap{
+  display:grid; grid-template-columns:280px 1fr; gap:1.25rem;
+  padding:2rem 0;
+}
+@media (max-width: 980px){ .terms-wrap{ grid-template-columns:1fr } }
+
+/* ============ Índice (TOC) ============ */
+.toc{
+  position:sticky; top:86px; align-self:start;
+  background:#fff; border:1px solid #eef0f6; border-radius:var(--radius);
+  box-shadow:var(--shadow); padding:1rem; max-height:calc(100vh - 120px); overflow:auto;
+}
+.toc h4{ margin:.25rem 0 .6rem; font-size:.95rem; color:#111; }
+.toc a{
+  display:block; padding:.42rem .55rem; border-radius:10px;
+  color:#374151; text-decoration:none; font-weight:700;
+}
+.toc a:hover{ background:#f5f6ff; color:#111; }
+/* Sección activa: subrayado claro */
+.toc a.active{
+  background:transparent; color:#0f172a;
+  text-decoration:underline; text-underline-offset:4px; text-decoration-thickness:2px;
+}
+
+/* ============ Documento ============ */
+article.terms{
+  background:#fff; border:1px solid #eef0f6; border-radius:18px;
+  padding:1.25rem 1.5rem; box-shadow:var(--shadow); max-width:900px;
+}
+article.terms h2{
+  font-size:clamp(1.15rem,2.5vw,1.35rem);
+  margin:1.1rem 0 .45rem; font-weight:800; color:#0f172a;
+  scroll-margin-top:96px; /* compensa navbar sticky */
+}
+article.terms p, article.terms li{ color:#2e2e2e; line-height:1.7; font-size:1rem; }
+article.terms ul{ padding-left:1.25rem; }
+article.terms a{ color:var(--secundario); }
+article.terms a:hover{ color:#7b61c9; text-decoration:underline }
+
+/* ============ CTA inferior pegajoso (no se muestra en embed) ============ */
+.terms-cta{
+  position:sticky; bottom:0; margin-top:1.2rem;
+  background:linear-gradient(135deg, var(--azul-100), var(--rosa-claro));
+  border:1px solid #e9e9ee; border-radius:16px; padding:.75rem;
+  display:flex; gap:.6rem; justify-content:flex-end; align-items:center; flex-wrap:wrap;
+  box-shadow:0 -8px 20px rgba(17,24,39,.06);
+}
+.btn--ghost-dark{ background:#fff; color:var(--texto); border:1px solid #e6e7f2; box-shadow:none }
+
+/* ============ Accesibilidad ============ */
+.toc a:focus-visible{
+  outline:2px solid var(--secundario); outline-offset:2px; background:#f5faff;
+}
+
+/* ============ Scrollbar suave (opc.) ============ */
+::-webkit-scrollbar{ width:10px; height:10px }
+::-webkit-scrollbar-thumb{ background:#e8eaf7; border-radius:10px; border:2px solid #fff }
+
+/* =======================================================================
+   MODO EMBEBIDO (cuando se abre en iframe con ?embed=1 desde la página principal)
+   ======================================================================= */
+html.embed body{ background:#fff }
+html.embed .nav, html.embed footer, html.embed .terms-hero{ display:none }
+
+html.embed .terms-wrap{
+  padding:0; grid-template-columns:240px 1fr; gap:0;
+}
+
+/* Sidebar fijo a la izquierda */
+html.embed .toc{
+  position:sticky; top:0; height:78vh; border-right:1px solid #eef0f6;
+  border-left:0; border-top:0; border-bottom:0; border-radius:0;
+  box-shadow:none; background:#fcfcff; padding:14px 10px; max-height:none;
+}
+html.embed .toc h4{ margin:0 0 8px; font-size:.9rem; color:#111; font-weight:800 }
+/* Sin numeritos visuales (si existían badges previos) */
+html.embed .toc a::before{ display:none !important }
+html.embed .toc a{
+  padding:8px 10px; margin:2px 4px; border-radius:8px;
+  background:transparent !important; box-shadow:none !important;
+  color:#374151; text-decoration:none !important;
+}
+html.embed .toc a:hover{ background:#f5f6ff !important }
+html.embed .toc a.active{
+  color:#0f172a !important;
+  text-decoration:underline !important;
+  text-underline-offset:4px; text-decoration-thickness:2px; font-weight:800;
+}
+
+/* Documento integrado (sin caja) */
+html.embed article.terms{
+  border:0; box-shadow:none; border-radius:0; max-width:100%;
+  padding:16px 20px 18px;
+}
+html.embed article.terms h2{ scroll-margin-top:12px }
+
+/* Ocultar CTA en ventana embebida */
+html.embed .terms-cta{ display:none !important }
+
+/* Responsive embed */
+@media (max-width:720px){
+  html.embed .terms-wrap{ grid-template-columns:1fr }
+  html.embed .toc{ position:sticky; height:auto; border-right:0; border-bottom:1px solid #eef0f6 }
+}
